@@ -1,0 +1,372 @@
+/* ===== 오늘의 카페 라우터 실습 - 스타일 =====
+   HTML·JS 카페 앱(cafe-desktop-js)의 디자인을 그대로 가져왔어요.
+   이번 실습은 라우터가 주인공이라 CSS는 완성본을 복사해서 써요. */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans KR", sans-serif;
+  background-color: #F8FAFC;
+  color: #1F1F2E;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ----- 공통 버튼 ----- */
+.btn {
+  display: inline-block;
+  padding: 16px 48px;
+  border: none;
+  border-radius: 12px;
+  background-color: #7C3AED;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: #6D28D9;
+}
+
+.btn.full {
+  display: block;
+  width: 100%;
+}
+
+/* ----- Header (STEP 1) ----- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 80px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.logo {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.nav {
+  display: flex;
+  gap: 32px;
+}
+
+.nav a {
+  color: #475569;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: #7C3AED;
+}
+
+.nav a.active {
+  color: #7C3AED;
+  font-weight: 700;
+}
+
+/* NavLink가 붙여 주는 클래스 */
+.badge {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background-color: #7C3AED;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ----- 가운데 영역 ----- */
+.content {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 48px 80px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 32px;
+}
+
+.desc {
+  margin: 6px 0 24px;
+  color: #64748B;
+}
+
+/* ----- MenuCard (STEP 2) ----- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.menu-card {
+  padding: 16px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-card:hover {
+  border-color: #7C3AED;
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(124, 58, 237, 0.15);
+}
+
+.image {
+  margin: 0;
+  padding: 40px 0;
+  font-size: 72px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.name {
+  margin: 12px 0 4px;
+  font-size: 18px;
+}
+
+.price {
+  margin: 0;
+  color: #7C3AED;
+  font-weight: 700;
+}
+
+/* ----- DetailPage (STEP 3) ----- */
+.back {
+  margin: 0 0 24px;
+  font-weight: 700;
+}
+
+.back a:hover {
+  color: #7C3AED;
+}
+
+.link-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 16px;
+  font-weight: 700;
+  color: inherit;
+}
+
+.link-btn:hover {
+  color: #7C3AED;
+}
+
+.detail {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  padding: 40px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 24px;
+}
+
+.detail .image {
+  width: 480px;
+  padding: 100px 0;
+  font-size: 180px;
+  flex-shrink: 0;
+}
+
+.detail .info {
+  flex: 1;
+}
+
+.detail .name {
+  margin: 0 0 8px;
+  font-size: 40px;
+}
+
+.detail .price {
+  font-size: 28px;
+}
+
+.detail .text {
+  margin: 16px 0 32px;
+  font-size: 18px;
+  color: #64748B;
+}
+
+/* ----- CartPage (STEP 4) ----- */
+.cart-layout {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.cart-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+}
+
+.thumb {
+  width: 80px;
+  height: 80px;
+  margin: 0;
+  border-radius: 12px;
+  font-size: 40px;
+  line-height: 80px;
+  text-align: center;
+}
+
+.cart-item .info {
+  flex: 1;
+}
+
+.cart-item .name {
+  margin: 0 0 4px;
+}
+
+.option {
+  margin: 0;
+  color: #64748B;
+  font-size: 14px;
+}
+
+.item-price {
+  width: 110px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #7C3AED;
+  text-align: right;
+}
+
+.summary {
+  width: 360px;
+  padding: 32px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 24px;
+}
+
+.summary h3 {
+  margin: 0 0 24px;
+  font-size: 22px;
+}
+
+.summary .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 12px;
+  color: #475569;
+}
+
+.summary .sum {
+  margin: 20px 0 24px;
+  padding-top: 20px;
+  border-top: 1px solid #E2E8F0;
+  color: #1F1F2E;
+  font-size: 18px;
+}
+
+.summary .sum strong {
+  color: #7C3AED;
+  font-size: 24px;
+}
+
+.more {
+  display: block;
+  margin-top: 16px;
+  color: #7C3AED;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ----- 빈 화면 (없는 메뉴 · 빈 장바구니 · 404) ----- */
+.empty {
+  padding: 120px 0;
+  text-align: center;
+  color: #64748B;
+  font-size: 18px;
+}
+
+.empty-icon {
+  font-size: 80px;
+  margin: 0;
+}
+
+.empty .btn {
+  margin-top: 16px;
+}
+
+/* ----- DonePage (STEP 5) ----- */
+.done {
+  width: 520px;
+  margin: 40px auto;
+  padding: 56px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+  text-align: center;
+}
+
+.done h2 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.check {
+  margin: 0 0 16px;
+  font-size: 96px;
+}
+
+.number {
+  margin: 12px 0 8px;
+  font-size: 20px;
+}
+
+.number strong {
+  color: #7C3AED;
+  font-size: 28px;
+}
+
+.done-text {
+  margin: 0 0 32px;
+  color: #64748B;
+}
