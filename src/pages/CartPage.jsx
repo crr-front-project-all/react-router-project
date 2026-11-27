@@ -1,9 +1,7 @@
-import { Link, useNavigate } from "react-router";
-const CartPage = ({cart,onClear}) => {
-  function handleOrder() {
-    navigate("/done", { state: { count: totalCount, total: totalPrice } });
-    onClear();
-  }
+import { Link ,useNavigate} from "react-router";
+
+function CartPage({ cart ,onClear}) {
+  const navigate =useNavigate()
   if (cart.length === 0) {
     return (
       <div className="empty">
@@ -13,10 +11,15 @@ const CartPage = ({cart,onClear}) => {
       </div>
     );
   }
+
   const totalCount = cart.reduce((sum, item) => sum + item.count, 0);
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.count, 0);
+  function handleOrder() {
+    navigate("/done", { state: { count: totalCount, total: totalPrice } });
+    onClear();
+  }
   return (
-    <div>
+    <>
       <h2 className="page-title">장바구니</h2>
       <p className="desc">담은 메뉴를 확인하고 주문하세요</p>
 
@@ -38,12 +41,12 @@ const CartPage = ({cart,onClear}) => {
           <h3>주문 요약</h3>
           <p className="row"><span>총 수량</span><span>{totalCount}개</span></p>
           <p className="row sum"><span>합계</span><strong>{totalPrice.toLocaleString()}원</strong></p>
-          <button className="btn full">주문하기</button>
+          <button className="btn full" onClick={handleOrder}>주문하기</button>
           <Link to="/" className="more">+ 메뉴 더 담기</Link>
         </aside>
       </div>
-    </div>
-  )
+    </>
+  );
 }
 
-export default CartPage
+export default CartPage;

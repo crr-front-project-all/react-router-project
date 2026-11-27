@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router";
 
-const DonePage = () => {
+function DonePage() {
   const location = useLocation();
   const order = location.state; // { count, total } 또는 null
 
@@ -31,4 +31,4 @@ const DonePage = () => {
   );
 }
 
-export default DonePage
+export default DonePage;
