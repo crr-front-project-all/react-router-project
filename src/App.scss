@@ -1,0 +1,433 @@
+// ===== 오늘의 카페 라우터 실습 - 화면 스타일 (SCSS) =====
+// 색·모서리 같은 값은 index.css의 CSS 변수를 var(--이름)으로 써요.
+// SCSS는 두 가지만 써요.
+//   1) 중첩: .detail { .name { } }  →  .detail .name { }
+//   2) &   : .btn { &:hover { } }   →  .btn:hover { }
+
+// ----- 앱 화면 틀: 폰 한 대 크기 -----
+#root {
+    width: 100%;
+    max-width: var(--app-width);
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: var(--color-bg);
+    box-shadow: var(--shadow-app);
+}
+
+// ----- 공통 버튼 -----
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: var(--color-primary-dark);
+    }
+
+    &.full {
+        display: block;
+        width: 100%;
+    }
+
+    // .btn.full
+}
+
+// ----- Header (STEP 1) -----
+.header {
+    position: sticky; // 스크롤해도 위에 붙어 있는 앱 상단 바
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px var(--space-page);
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-line);
+}
+
+.logo {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.nav {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+
+    a {
+        color: var(--color-sub);
+        font-weight: 500;
+        transition: color 0.2s;
+
+        &:hover {
+            color: var(--color-primary);
+        }
+
+        &.active {
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        // NavLink가 붙여 주는 클래스
+    }
+}
+
+.badge {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}
+
+// ----- 가운데 영역 -----
+.content {
+    padding: 24px var(--space-page) 40px;
+}
+
+.page-title {
+    margin: 0;
+    font-size: 22px;
+}
+
+.desc {
+    margin: 4px 0 20px;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+// ----- 카테고리 탭 (STEP 2-2) -----
+.tabs {
+    display: flex;
+    gap: 6px;
+    margin: 0 0 16px;
+    overflow-x: auto;
+}
+
+.tab {
+    flex-shrink: 0;
+    padding: 7px 11px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-full);
+    background-color: var(--color-white);
+    color: var(--color-sub);
+    font-size: 13px;
+    font-weight: 500;
+
+    &:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+    &.active {
+        border-color: var(--color-primary);
+        background-color: var(--color-primary);
+        color: var(--color-white);
+        font-weight: 700;
+    }
+}
+
+// ----- MenuCard (STEP 2) -----
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.menu-card {
+    padding: 10px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    transition: transform 0.2s, border-color 0.2s;
+
+    &:hover {
+        border-color: var(--color-primary);
+        transform: translateY(-3px);
+    }
+}
+
+.image {
+    margin: 0;
+    padding: 24px 0;
+    font-size: 52px;
+    text-align: center;
+    border-radius: var(--radius-sm);
+}
+
+.name {
+    margin: 10px 4px 2px;
+    font-size: 15px;
+}
+
+.price {
+    margin: 0 4px 4px;
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+// ----- DetailPage (STEP 3) -----
+.back {
+    margin: 0 0 16px;
+    font-size: 14px;
+    font-weight: 700;
+
+    a:hover {
+        color: var(--color-primary);
+    }
+}
+
+.link-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: inherit;
+
+    &:hover {
+        color: var(--color-primary);
+    }
+}
+
+.detail {
+    display: flex;
+    flex-direction: column; // 사진 위, 정보 아래로 쌓기
+    gap: 20px;
+    padding: 16px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+
+    // .detail 안에 있을 때만 크게
+    .image {
+        padding: 48px 0;
+        font-size: 120px;
+    }
+
+    .name {
+        margin: 0 0 6px;
+        font-size: 26px;
+    }
+
+    .price {
+        margin: 0;
+        font-size: 20px;
+    }
+
+    .text {
+        margin: 12px 0 24px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--color-muted);
+    }
+}
+
+// 수량 고르기 (STEP 4)
+.qty-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 16px;
+    font-weight: 700;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    button {
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--color-line);
+        border-radius: 50%;
+        background-color: var(--color-white);
+        color: var(--color-primary);
+        font-size: 18px;
+        font-weight: 700;
+
+        &:hover {
+            border-color: var(--color-primary);
+        }
+
+        &:disabled {
+            color: var(--color-disabled);
+            border-color: var(--color-line);
+            cursor: default;
+        }
+    }
+
+    span {
+        min-width: 24px;
+        font-size: 18px;
+        text-align: center;
+    }
+}
+
+// ----- CartPage (STEP 4) -----
+.cart-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+
+    .info {
+        flex: 1;
+    }
+
+    .name {
+        margin: 0 0 2px;
+    }
+}
+
+.thumb {
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    border-radius: var(--radius-sm);
+    font-size: 28px;
+    line-height: 56px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.option {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.item-price {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.summary {
+    padding: 20px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+
+    h3 {
+        margin: 0 0 16px;
+        font-size: 18px;
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 0 10px;
+        color: var(--color-sub);
+        font-size: 15px;
+    }
+
+    .sum {
+        margin: 16px 0 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--color-line);
+        color: var(--color-text);
+        font-size: 16px;
+
+        strong {
+            color: var(--color-primary);
+            font-size: 22px;
+        }
+    }
+}
+
+.more {
+    display: block;
+    margin-top: 14px;
+    color: var(--color-primary);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+}
+
+// ----- 빈 화면 (없는 메뉴 · 빈 장바구니 · 404) -----
+.empty {
+    padding: 80px 0;
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 16px;
+
+    .btn {
+        margin-top: 12px;
+    }
+}
+
+.empty-icon {
+    font-size: 64px;
+    margin: 0;
+}
+
+// ----- DonePage (STEP 5) -----
+.done {
+    margin: 24px 0;
+    padding: 40px 24px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+
+    h2 {
+        margin: 0;
+        font-size: 24px;
+    }
+}
+
+.check {
+    margin: 0 0 12px;
+    font-size: 72px;
+}
+
+.number {
+    margin: 12px 0 8px;
+    font-size: 17px;
+
+    strong {
+        color: var(--color-primary);
+        font-size: 24px;
+    }
+}
+
+.done-text {
+    margin: 0 0 28px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}

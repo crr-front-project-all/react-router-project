@@ -1,7 +1,14 @@
-import { Link ,useNavigate} from "react-router";
+import React from 'react'
+import { Link ,useNavigate} from 'react-router'
+const CartPage = ({ cart, onClear }) => {
+  const navigate=useNavigate()
+  const totalCount = cart.reduce((sum, item) => sum + item.count, 0);
+  const totalPrice = cart.reduce((sum, item) => sum + item.price * item.count, 0);
 
-function CartPage({ cart ,onClear}) {
-  const navigate =useNavigate()
+  function handleOrder() {
+    navigate("/done", { state: { count: totalCount, total: totalPrice } });
+    onClear();
+  }
   if (cart.length === 0) {
     return (
       <div className="empty">
@@ -12,14 +19,8 @@ function CartPage({ cart ,onClear}) {
     );
   }
 
-  const totalCount = cart.reduce((sum, item) => sum + item.count, 0);
-  const totalPrice = cart.reduce((sum, item) => sum + item.price * item.count, 0);
-  function handleOrder() {
-    navigate("/done", { state: { count: totalCount, total: totalPrice } });
-    onClear();
-  }
   return (
-    <>
+    <div>
       <h2 className="page-title">장바구니</h2>
       <p className="desc">담은 메뉴를 확인하고 주문하세요</p>
 
@@ -45,8 +46,8 @@ function CartPage({ cart ,onClear}) {
           <Link to="/" className="more">+ 메뉴 더 담기</Link>
         </aside>
       </div>
-    </>
-  );
+    </div>
+  )
 }
 
-export default CartPage;
+export default CartPage

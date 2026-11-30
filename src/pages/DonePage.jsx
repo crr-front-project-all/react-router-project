@@ -1,17 +1,11 @@
-import { Link, useLocation } from "react-router";
-
-function DonePage() {
+import React from 'react'
+import {Link, useLocation ,Navigate} from 'react-router';
+const DonePage = () => {
   const location = useLocation();
   const order = location.state; // { count, total } 또는 null
 
-  // 주소창에 /done을 직접 치고 들어오면 state가 없어요
   if (!order) {
-    return (
-      <div className="empty">
-        <p>주문 정보가 없어요</p>
-        <Link to="/" className="btn">처음으로</Link>
-      </div>
-    );
+    return <Navigate to="/" replace />; // 주문 정보 없이 들어오면 메뉴로 돌려보내기
   }
 
   return (
@@ -31,4 +25,4 @@ function DonePage() {
   );
 }
 
-export default DonePage;
+export default DonePage
