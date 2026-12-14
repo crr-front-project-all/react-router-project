@@ -1,8 +1,8 @@
-import React from 'react'
 import {Link, useLocation ,Navigate} from 'react-router';
+import type { OrderInfo } from '../types';
 const DonePage = () => {
   const location = useLocation();
-  const order = location.state; // { count, total } 또는 null
+  const order = location.state as OrderInfo | null; // { count, total } 또는 null
 
   if (!order) {
     return <Navigate to="/" replace />; // 주문 정보 없이 들어오면 메뉴로 돌려보내기

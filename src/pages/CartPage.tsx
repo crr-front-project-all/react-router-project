@@ -1,6 +1,13 @@
-import React from 'react'
 import { Link ,useNavigate} from 'react-router'
-const CartPage = ({ cart, onClear }) => {
+import type { CartItem } from '../types'
+
+type CartPageProps = {
+  cart: CartItem[]; // ✅ ①
+  onClear: () => void; // ✅ ② 받는 값 없음, 돌려주는 값 없음
+};
+
+
+const CartPage = ({ cart, onClear }:CartPageProps) => {
   const navigate=useNavigate()
   const totalCount = cart.reduce((sum, item) => sum + item.count, 0);
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.count, 0);

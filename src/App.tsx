@@ -8,9 +8,10 @@ import DetailPage from './pages/DetailPage'
 import CartPage from './pages/CartPage'
 import { useState } from 'react'
 import Layout from './components/Layout'
+import type { CartItem,Menu } from './types'
 function App() {
-  const [cart, setCart] = useState([]);
-  function addToCart(menu, count) {
+  const [cart, setCart] = useState<CartItem[]>([]);
+  function addToCart(menu:Menu, count:number) {
     const found = cart.find((item) => item.id === menu.id);
     if (found) {
       setCart(

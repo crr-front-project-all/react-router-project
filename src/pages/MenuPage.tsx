@@ -1,11 +1,10 @@
-import React, { useState } from 'react'
 import { menus, categories } from '../data/menus'
 import { Link,useSearchParams } from 'react-router'
-
+import type { Tab } from '../types'
 const MenuPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const category = searchParams.get("category") || "전체"; // 주소에 없으면 "전체"
-  function selectCategory(c) {
+  const category = searchParams.get("category") ?? "전체"; // 주소에 없으면 "전체"
+  function selectCategory(c:Tab) {
     if (c === "전체") {
       setSearchParams({}); // 주소를 그냥 "/"로
     } else {

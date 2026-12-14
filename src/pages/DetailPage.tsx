@@ -1,13 +1,19 @@
-import React ,{useState}from 'react'
+import {useState}from 'react'
 import { useParams,Link ,useNavigate} from 'react-router'
 import { menus } from "../data/menus";
-const DetailPage = ({onAdd}) => {
+import type { Menu } from '../types';
+
+type DetailPageProps={
+  onAdd:(menu:Menu,count:number)=>void
+}
+const DetailPage = ({onAdd}:DetailPageProps) => {
   const navigate=useNavigate()
   const { id } = useParams(); // "/menu/3" → id는 글자 "3"
   const menu = menus.find((m) => m.id === Number(id));
   // 없는 번호로 들어왔을 때 (/menu/99)
   const [count, setCount] = useState(1); // 담을 수량 (if (!menu)보다 위에!)
   function handleAdd() {
+    if(!menu) return;
     onAdd(menu, count);  // 1. App의 cart에 고른 수량만큼 담고
     navigate("/cart");   // 2. 장바구니 화면으로 이동
   }
@@ -22,7 +28,7 @@ const DetailPage = ({onAdd}) => {
   return (
     <>
       <p className="back">
-        <Link to={-1}>‹ 메뉴로 돌아가기</Link>
+        <Link to="/">‹ 메뉴로 돌아가기</Link>
       </p>
       <section className="detail">
         <p className="image" style={{ backgroundColor: menu.color }}>
