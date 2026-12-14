@@ -1,8 +1,9 @@
 // 카테고리 탭에 보여 줄 이름 ("전체"는 모든 메뉴)
-export const categories = ["전체", "커피", "차·라테", "에이드·스무디", "디저트"];
+import type { Menu ,Tab} from "../types"; 
+export const categories:Tab[] = ["전체", "커피", "차·라테", "에이드·스무디", "디저트"];
 
 // category는 위 categories 중 하나예요
-export const menus = [
+export const menus:Menu[] = [
     { id: 1, name: "아메리카노", category: "커피", price: 4000, emoji: "☕", color: "#FEF3C7", desc: "진한 에스프레소에 물을 더한 기본 커피예요." },
     { id: 2, name: "카페라테", category: "커피", price: 4500, emoji: "🥛", color: "#EDE9FE", desc: "에스프레소에 부드러운 우유를 듬뿍 넣었어요." },
     { id: 3, name: "딸기 스무디", category: "에이드·스무디", price: 5500, emoji: "🍓", color: "#FCE7F3", desc: "딸기를 통째로 갈아 만든 상큼한 스무디예요." },
