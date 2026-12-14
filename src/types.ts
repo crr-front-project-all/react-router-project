@@ -15,3 +15,9 @@ export type Category = "커피" | "차·라테" | "에이드·스무디" | "디�
 
 // 탭에는 "전체"가 하나 더 있어요
 export type Tab = "전체" | Category; // ✅ ②
+
+// 장바구니에 담긴 메뉴 = 메뉴 + 수량
+export type CartItem = Menu & { count: number };
+
+// 주문 완료 화면으로 보내는 정보
+export type OrderInfo = { count: number; total: number };

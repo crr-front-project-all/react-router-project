@@ -1,7 +1,9 @@
-import React from 'react'
 import { Link, NavLink } from 'react-router'
+type headerProps={
+  cartCount: number;
+}
 
-const Header = ({cartCount}) => {
+const Header = ({cartCount}:headerProps) => {
   return (
     <header className='header'>
       <h1 className='logo'>
