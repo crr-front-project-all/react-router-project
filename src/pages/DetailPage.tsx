@@ -1,15 +1,18 @@
 import { Link, useParams, useNavigate } from "react-router";
 import { menus } from "../data/menus";
 import { useState } from "react";
-function DetailPage({ onAdd }) {
+import type { Menu } from "../types";
+
+type DetailPageProps = {
+  onAdd: (menu: Menu, count: number) => void; // ✅ ① 받는 값 2개, 돌려주는 값 없음
+};
+
+function DetailPage({ onAdd }: DetailPageProps) {
   const { id } = useParams(); // "/menu/3" → id는 글자 "3"
   const menu = menus.find((m) => m.id === Number(id));
   const navigate = useNavigate();
     const [count, setCount] = useState(1);
-  function handleAdd() {
-    onAdd(menu);         // 1. App의 cart에 담고
-    navigate("/cart");   // 2. 장바구니 화면으로 이동
-  }
+
 
   // 없는 번호로 들어왔을 때 (/menu/99)
   if (!menu) {
@@ -20,7 +23,11 @@ function DetailPage({ onAdd }) {
       </div>
     );
   }
-
+  const handleAdd = () => { // ✅ ④
+    if (!menu) return;
+    onAdd(menu, count);
+    navigate("/cart");
+  };
   return (
     <>
       <p className="back">

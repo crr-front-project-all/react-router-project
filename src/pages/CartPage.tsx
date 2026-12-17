@@ -1,6 +1,13 @@
 import { Link ,useNavigate} from "react-router";
+import type { CartItem } from "../types";
+type CartPageProps = {
+  cart: CartItem[];
+  onChangeCount: (id: number, delta: 1 | -1) => void; // ✅ 고도화 1
+  onRemove: (id: number) => void; // ✅ 고도화 1
+  onClear: () => void;
+};
 
-function CartPage({ cart ,onClear}) {
+function CartPage({ cart, onChangeCount, onRemove, onClear }:CartPageProps) {
   const navigate =useNavigate()
   if (cart.length === 0) {
     return (
@@ -30,9 +37,17 @@ function CartPage({ cart ,onClear}) {
               <p className="thumb" style={{ backgroundColor: item.color }}>{item.emoji}</p>
               <div className="info">
                 <h3 className="name">{item.name}</h3>
-                <p className="option">{item.price.toLocaleString()}원 × {item.count}개</p>
+                <p className="option">{item.price.toLocaleString()}원 </p>
+                <div className="qty small">
+                  <button onClick={() => onChangeCount(item.id, -1)}>−</button>
+                  <span>{item.count}</span>
+                  <button onClick={() => onChangeCount(item.id, 1)}>+</button>
+                </div>
               </div>
               <p className="item-price">{(item.price * item.count).toLocaleString()}원</p>
+              <button className="remove-btn" onClick={() => onRemove(item.id)} aria-label="빼기">
+                ✕
+              </button>
             </li>
           ))}
         </ul>

@@ -457,3 +457,30 @@ button {
   font-size: 15px;
   line-height: 1.6;
 }
+.qty.small {
+  gap: 8px;
+  margin-top: 6px;
+
+  button {
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
+
+  span {
+    min-width: 18px;
+    font-size: 15px;
+  }
+}
+
+.remove-btn {
+  border: none;
+  background: none;
+  color: var(--color-muted);
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
