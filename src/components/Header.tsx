@@ -1,8 +1,11 @@
 import { Link,NavLink } from 'react-router'
-type HeaderProps = {
-  cartCount: number; // ✅ ①
-};
-const Header = ({cartCount}:HeaderProps) => {
+
+import { useCart } from '../contexts/CartContext'
+
+
+const Header = () => {
+   const { cart } = useCart()
+    const cartCount = cart.reduce((sum, item) => sum + item.count, 0)
   return (
     <header className="header">
       <h1 className="logo">

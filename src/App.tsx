@@ -5,14 +5,8 @@ import DetailPage from "./pages/DetailPage.tsx";
 import CartPage from "./pages/CartPage.tsx";
 import DonePage from "./pages/DonePage.tsx";
 import NotFound from "./pages/NotFound";
-import type { CartItem, Menu } from "./types.ts";
-import { useState,useEffect } from "react";
-const CART_KEY = "cafe-cart";
-function loadCart(): CartItem[] {
-  const saved = localStorage.getItem(CART_KEY); // string | null
-  if (saved === null) return [];
-  return JSON.parse(saved); // JSON.parse는 any라서 반환 타입 CartItem[]로 정해져요
-}
+
+
 function App() {
  
   return (

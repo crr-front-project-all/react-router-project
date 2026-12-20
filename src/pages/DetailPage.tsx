@@ -1,12 +1,8 @@
 import { Link, useParams, useNavigate } from "react-router";
 import { menus } from "../data/menus";
 import { useState } from "react";
-import type { Menu } from "../types";
 
 import { useCart } from "../contexts/CartContext";
-type DetailPageProps = {
-  onAdd: (menu: Menu, count: number) => void; // ✅ ① 받는 값 2개, 돌려주는 값 없음
-};
 
 function DetailPage() {
     const { addToCart } = useCart();

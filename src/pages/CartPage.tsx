@@ -1,12 +1,5 @@
 import { Link ,useNavigate} from "react-router";
-import type { CartItem } from "../types";
 import {useCart} from '../contexts/CartContext'
-type CartPageProps = {
-  cart: CartItem[];
-  onChangeCount: (id: number, delta: 1 | -1) => void; // ✅ 고도화 1
-  onRemove: (id: number) => void; // ✅ 고도화 1
-  onClear: () => void;
-};
 
 function CartPage(){
   const { cart, changeCount, removeFromCart, clearCart } = useCart();
