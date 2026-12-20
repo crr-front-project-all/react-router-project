@@ -1,11 +1,9 @@
 import { Outlet } from "react-router";
 import Header from "./Header";
+import { useCart } from "../contexts/CartContext";
 
-type LayoutProps = {
-    cartCount: number;
-};
-
-function Layout({ cartCount }: LayoutProps) {
+function Layout() {
+    const { cartCount } = useCart(); // props 대신 Context에서 꺼내기
     return (
         <>
             <Header cartCount={cartCount} />

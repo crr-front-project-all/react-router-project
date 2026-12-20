@@ -1,5 +1,6 @@
 import { Link ,useNavigate} from "react-router";
 import type { CartItem } from "../types";
+import {useCart} from '../contexts/CartContext'
 type CartPageProps = {
   cart: CartItem[];
   onChangeCount: (id: number, delta: 1 | -1) => void; // ✅ 고도화 1
@@ -7,7 +8,8 @@ type CartPageProps = {
   onClear: () => void;
 };
 
-function CartPage({ cart, onChangeCount, onRemove, onClear }:CartPageProps) {
+function CartPage(){
+  const { cart, changeCount, removeFromCart, clearCart } = useCart();
   const navigate =useNavigate()
   if (cart.length === 0) {
     return (
@@ -23,7 +25,7 @@ function CartPage({ cart, onChangeCount, onRemove, onClear }:CartPageProps) {
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.count, 0);
   function handleOrder() {
     navigate("/done", { state: { count: totalCount, total: totalPrice } });
-    onClear();
+    clearCart();
   }
   return (
     <>
@@ -39,13 +41,13 @@ function CartPage({ cart, onChangeCount, onRemove, onClear }:CartPageProps) {
                 <h3 className="name">{item.name}</h3>
                 <p className="option">{item.price.toLocaleString()}원 </p>
                 <div className="qty small">
-                  <button onClick={() => onChangeCount(item.id, -1)}>−</button>
+                  <button onClick={() => changeCount(item.id, -1)}>−</button>
                   <span>{item.count}</span>
-                  <button onClick={() => onChangeCount(item.id, 1)}>+</button>
+                  <button onClick={() => changeCount(item.id, 1)}>+</button>
                 </div>
               </div>
               <p className="item-price">{(item.price * item.count).toLocaleString()}원</p>
-              <button className="remove-btn" onClick={() => onRemove(item.id)} aria-label="빼기">
+              <button className="remove-btn" onClick={() => removeFromCart(item.id)} aria-label="빼기">
                 ✕
               </button>
             </li>

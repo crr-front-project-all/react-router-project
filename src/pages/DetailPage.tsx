@@ -3,11 +3,13 @@ import { menus } from "../data/menus";
 import { useState } from "react";
 import type { Menu } from "../types";
 
+import { useCart } from "../contexts/CartContext";
 type DetailPageProps = {
   onAdd: (menu: Menu, count: number) => void; // ✅ ① 받는 값 2개, 돌려주는 값 없음
 };
 
-function DetailPage({ onAdd }: DetailPageProps) {
+function DetailPage() {
+    const { addToCart } = useCart();
   const { id } = useParams(); // "/menu/3" → id는 글자 "3"
   const menu = menus.find((m) => m.id === Number(id));
   const navigate = useNavigate();
@@ -25,7 +27,7 @@ function DetailPage({ onAdd }: DetailPageProps) {
   }
   const handleAdd = () => { // ✅ ④
     if (!menu) return;
-    onAdd(menu, count);
+    addToCart(menu, count);
     navigate("/cart");
   };
   return (
